@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>999传煤_数字煤炭信息服务平台_煤炭储运与交易资讯</title>
+<meta name="description" content="999传煤是数字煤炭信息服务平台，提供煤炭储运调度、坑口报价、贸易配煤方案与运力协同资讯，助力煤矿、贸易商与用煤企业高效对接。">
+<meta name="keywords" content="999传煤,数字煤炭,煤炭储运,煤炭交易,配煤方案">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#123a5e;
+  --brand-2:#1f6f8b;
+  --brand-3:#2f9e8f;
+  --accent:#e8873a;
+  --ink:#12222e;
+  --ink-2:#3a4c58;
+  --line:#d5dfe6;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --muted:#6b7f8c;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,58,94,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+h3{font-size:clamp(1.1rem,1.8vw,1.28rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;letter-spacing:.5px;
+  color:var(--brand);font-size:1.25rem;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(31,111,139,.35);
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end;
+}
+nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.94rem;
+  color:var(--ink-2);transition:.22s;
+}
+nav a:hover,nav a:focus-visible{background:#e6f0f5;color:var(--brand)}
+nav a.is-active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(47,158,143,.35),transparent 45%),
+    linear-gradient(120deg,#0e2f4a 0%,#123a5e 45%,#1f6f8b 100%);
+  color:#fff;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;
+  align-items:center;padding:clamp(2.4rem,5vw,4.6rem) 0;
+}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem;color:#d8f0f0;
+}
+.hero h1{font-size:clamp(1.7rem,4vw,2.85rem);margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:#8fe0d0}
+.hero p.lead{color:#d5e6ef;font-size:clamp(.98rem,1.6vw,1.1rem);max-width:34em}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:999px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.96rem;transition:.22s;
+}
+.btn-primary{background:var(--accent);color:#22140a;box-shadow:0 10px 24px rgba(232,135,58,.35)}
+.btn-primary:hover,.btn-primary:focus-visible{filter:brightness(1.06);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.14)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;
+  margin-top:1.8rem;max-width:30em;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:.7rem .8rem;
+}
+.hero-stats b{display:block;font-size:1.25rem;color:#a9ece0}
+.hero-stats span{font-size:.8rem;color:#c8dde8}
+.hero-figure{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 26px 60px rgba(4,20,32,.45);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:46em;margin-bottom:1.8rem}
+.section-head .kicker{
+  color:var(--brand-2);font-weight:700;font-size:.85rem;letter-spacing:1.5px;
+  display:block;margin-bottom:.35rem;
+}
+.section-head p{color:var(--ink-2)}
+.alt{background:#eaf2f6}
+
+/* intro grid */
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.8rem;align-items:start}
+.intro-copy p{color:var(--ink-2)}
+.pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.pill{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .85rem;font-size:.85rem;color:var(--brand);
+}
+.info-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.info-card ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.95rem}
+.info-card li{margin-bottom:.5rem}
+
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;
+}
+.filter-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.45rem 1rem;font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.filter-btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .3rem .3rem .9rem;
+}
+.search-box input{
+  border:0;outline:none;font-size:.9rem;width:11rem;background:transparent;color:var(--ink);
+  font-family:inherit;
+}
+.search-box button{
+  border:0;background:var(--brand-2);color:#fff;border-radius:999px;
+  padding:.35rem .9rem;font-size:.85rem;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand)}
+
+/* cards */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.2rem;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d3de}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.tag{
+  display:inline-block;font-size:.75rem;color:var(--brand-3);
+  background:#e6f5f1;border-radius:6px;padding:.1rem .5rem;margin-bottom:.5rem;align-self:flex-start;
+}
+.card h3{font-size:1.06rem;margin-bottom:.45rem}
+.card p{font-size:.9rem;color:var(--ink-2);margin-bottom:1rem}
+.card-foot{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:.6rem;border-top:1px dashed var(--line);padding-top:.7rem;font-size:.82rem;color:var(--muted);
+}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.25rem .7rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.like-btn:hover{border-color:var(--accent);color:#b45d12}
+.like-btn.is-liked{background:#fff1e4;border-color:var(--accent);color:#a9550e;font-weight:600}
+.like-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.empty-tip{
+  display:none;text-align:center;color:var(--muted);padding:2rem 0;
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* process / steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;position:relative;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-size:1.7rem;font-weight:800;color:#c8dbe4;display:block;margin-bottom:.4rem;line-height:1;
+}
+.step h3{font-size:1.02rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* news list */
+.news{display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:start}
+.news-list{display:flex;flex-direction:column;gap:1rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.05rem 1.2rem;display:flex;gap:1rem;align-items:flex-start;transition:.22s;
+}
+.news-item:hover{border-color:#b9d3de;box-shadow:var(--shadow)}
+.news-date{
+  flex:0 0 auto;text-align:center;background:#e6f0f5;color:var(--brand);
+  border-radius:10px;padding:.4rem .6rem;min-width:62px;
+}
+.news-date b{display:block;font-size:1.15rem;line-height:1.1}
+.news-date span{font-size:.72rem}
+.news-item h3{font-size:1rem;margin-bottom:.25rem}
+.news-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+.side-card{
+  background:linear-gradient(160deg,var(--brand),var(--brand-2));
+  color:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);
+}
+.side-card h3{color:#fff}
+.side-card p{color:#d6e8f1;font-size:.92rem}
+.side-card .btn{margin-top:.4rem}
+.side-list{list-style:none;padding:0;margin:1rem 0 0;font-size:.9rem;color:#d6e8f1}
+.side-list li{padding:.45rem 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-2)}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-q .arrow{transition:transform .25s;color:var(--brand-2);font-size:1.1rem}
+.faq-item.is-open .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem}
+.faq-item.is-open .faq-a{padding-bottom:1.05rem}
+.faq-a p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* footer */
+.site-footer{background:#0e2436;color:#c9dbe6;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer p,.site-footer li{font-size:.88rem;color:#a9c2d2}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a:hover{color:#8fe0d0}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#87a3b6;
+}
+
+/* toast & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);
+  background:#123a5e;color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.28s;z-index:99;
+  box-shadow:0 12px 30px rgba(4,20,32,.4);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:4vw;bottom:4.5rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand-2);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(31,111,139,.4);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* media */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{order:-1}
+  .intro-grid,.news{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw .9rem;box-shadow:0 14px 26px rgba(18,58,94,.12);
+  }
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.15rem;justify-content:flex-start}
+  nav a{padding:.6rem .8rem;border-radius:10px}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .news-item{flex-direction:column;gap:.6rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="999传煤 首页">
+      <span class="logo-mark" aria-hidden="true">999</span>
+      <span>999传煤</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="is-active">平台概览</a></li>
+        <li><a href="#services">核心服务</a></li>
+        <li><a href="#offers">坑口与报价</a></li>
+        <li><a href="#flow">协同流程</a></li>
+        <li><a href="#insight">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">数字煤炭 · 储运协同</span>
+        <h1 id="heroTitle">999传煤：让每一吨煤都<em>知道去向</em></h1>
+        <p class="lead">999传煤聚焦煤炭从坑口到电厂的完整链路，把报价、配煤、运力与结算信息放在同一张作业图上，帮助煤矿、贸易商、港口与终端用户减少等待、减少空驶、减少扯皮。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#offers">查看坑口与报价</a>
+          <a class="btn btn-ghost" href="#services">了解核心服务</a>
+        </div>
+        <div class="hero-stats" aria-label="平台关键数据">
+          <div><b>168+</b><span>在册合作矿点</span></div>
+          <div><b>32</b><span>辐射省区分拨</span></div>
+          <div><b>98.2%</b><span>装车计划达成率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1200&q=80" alt="999传煤平台协同调度的煤炭堆场与装车作业场景" width="1200" height="900" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="alt" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">ABOUT 999传煤</span>
+        <h2 id="aboutTitle">一个把“传”字做实的煤炭信息平台</h2>
+        <p>煤炭生意真正的难点往往不在价格本身，而在信息传递的完整度：热值偏差、硫分波动、装车排队、铁路与公路的衔接、结算凭据的回传。999传煤把这些环节拆成可核对的字段，用统一的单据和节点提醒串起来。</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-copy reveal">
+          <p>平台面向煤矿、洗选厂、煤炭贸易商、港口堆场与电厂采购部门，提供坑口价格跟踪、批次质量档案、仓单与运单关联、以及按到厂热值与硫分要求的配煤建议。使用者可以在同一界面看到货源位置、当前可装量、预计发运时间和历史履约记录。</p>
+          <p>999传煤坚持“先核对、后成交”的原则：每一批次货源都附带采样与化验记录，每一次调度都留下时间戳与责任人。对于跨省长途运输，平台会提前推送途经路况与限行提醒，并在装卸两端同步更新进度。</p>
+          <p>我们也为区域性中小贸易商提供轻量化的协同工具，不需要额外部署服务器，通过浏览器即可完成货源登记、运力匹配与到货确认，让传统煤炭流通中的口头沟通变成可追溯的记录。</p>
+          <div class="pill-row">
+            <span class="pill">坑口报价跟踪</span>
+            <span class="pill">质量档案</span>
+            <span class="pill">配煤建议</span>
+            <span class="pill">运力协同</span>
+            <span class="pill">履约记录</span>
+            <span class="pill">结算凭据</span>
+          </div>
+        </div>
+        <aside class="info-card reveal" aria-label="平台能力要点">
+          <h3>我们关注的三件事</h3>
+          <ul>
+            <li><strong>信息准</strong>：批次化验数据与装车数量同源登记，避免两头口径不一致。</li>
+            <li><strong>响应快</strong>：从询价到装车计划确认，平均处理时长压缩在 4 小时以内。</li>
+            <li><strong>过程清</strong>：装卸进度、在途位置、到厂过磅结果按节点自动回传。</li>
+          </ul>
+          <p style="margin-top:1rem;font-size:.9rem;color:var(--muted)">以上数据统计口径为平台近 12 个月合作样本，用于说明服务能力，不构成交易承诺。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">CORE SERVICES</span>
+        <h2 id="servicesTitle">围绕煤炭流通的五项基础服务</h2>
+        <p>从货源登记到到厂验收，999传煤把复杂的煤炭流通拆解成可以逐项确认的标准动作，让每一次交接都有依据。</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80" alt="煤炭坑口堆场与装载设备，999传煤坑口报价采集场景" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">价格</span>
+            <h3>坑口报价与行情跟踪</h3>
+            <p>按产区、煤种、热值区间整理当日坑口报价，并保留历史调价记录，便于判断报价变化是真需求还是短期情绪。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="化验室对煤炭样品进行热值与硫分检测，用于质量档案建立" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">质量</span>
+            <h3>批次质量档案</h3>
+            <p>每批货源登记低位热值、硫分、灰分与水分，采样时间与化验结果同步归档，采购方可在询价阶段先行核对。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="工业现场的配煤堆场，999传煤提供配煤方案与掺配比例建议" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">配煤</span>
+            <h3>配煤方案建议</h3>
+            <p>依据到厂热值需求与硫分上限，给出两到三种掺配比例与成本对比，帮助采购在满足排放要求的前提下控制入炉煤成本。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80" alt="公路运煤车辆排队装车，999传煤运力协同与发运计划管理" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">运力</span>
+            <h3>运力协同与发运计划</h3>
+            <p>把空车返程、装车排队与在途节点放在同一时间轴上，减少无效等待，让发运计划更接近实际到厂节奏。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="商务人员核对煤炭交易单据与结算凭据的办公场景" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">结算</span>
+            <h3>单据关联与结算凭据</h3>
+            <p>仓单、运单、过磅单与结算单相互关联，出现数量或质量差异时可快速定位到具体批次与责任节点。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="offers" class="alt" aria-labelledby="offersTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">OFFERS</span>
+        <h2 id="offersTitle">近期货源与方案速览</h2>
+        <p>以下为平台整理的可对接货源与合作方案，可按煤种类别筛选，或输入关键词查找具体产区与用途。点击卡片右下角的点赞按钮，可以收藏你关注的货源。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="货源筛选">
+        <button class="filter-btn is-active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="坑口">坑口货源</button>
+        <button class="filter-btn" data-filter="洗选">洗选加工</button>
+        <button class="filter-btn" data-filter="配煤">配煤方案</button>
+        <button class="filter-btn" data-filter="港口">港口堆场</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索产区 / 煤种" aria-label="搜索货源">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+      </div>
+      <div class="cards" id="offerGrid">
+        <article class="card offer" data-cat="坑口" data-key="鄂尔多斯 动力煤 高热值 低硫">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=800&q=80" alt="鄂尔多斯地区动力煤坑口堆场，999传煤在册高热值货源" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">坑口货源</span>
+            <h3>鄂尔多斯高热值动力煤</h3>
+            <p>热值区间 5500 大卡上下，硫分控制良好，日可装量稳定，适合电厂与水泥企业长期采购。</p>
+            <div class="card-foot">
+              <span>内蒙古 · 鄂尔多斯</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ 收藏 <b>128</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card offer" data-cat="洗选" data-key="山西 洗精煤 炼焦 低灰">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="山西洗选厂洗精煤作业区，999传煤低灰低硫洗精煤货源" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">洗选加工</span>
+            <h3>山西低灰洗精煤</h3>
+            <p>经洗选后灰分与硫分同步下降，粒度均匀，适合炼焦配煤与对排放要求较高的终端用户。</p>
+            <div class="card-foot">
+              <span>山西 · 长治</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ 收藏 <b>96</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card offer" data-cat="配煤" data-key="掺配 方案 入炉煤 成本">
+          <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="配煤方案对比表与煤样，999传煤入炉煤成本优化方案" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">配煤方案</span>
+            <h3>入炉煤成本优化方案</h3>
+            <p>提供三种掺配比例与预估炉前热值，帮助用煤企业在达标的前提下降低吨煤采购成本。</p>
+            <div class="card-foot">
+              <span>华北区域</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ 收藏 <b>74</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card offer" data-cat="港口" data-key="北方港 堆场 中转 船运">
+          <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80" alt="北方港口煤炭堆场与装船作业，999传煤港口中转货源" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">港口堆场</span>
+            <h3>北方港中转堆场货源</h3>
+            <p>具备铁路到港与船运装船条件，堆存期与倒运次数可控，适合跨区域批量调运。</p>
+            <div class="card-foot">
+              <span>河北 · 港口区</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ 收藏 <b>112</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card offer" data-cat="坑口" data-key="陕西 榆林 混煤 长焰">
+          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80" alt="陕西榆林地区煤炭装车发运现场，999传煤长焰混煤货源" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">坑口货源</span>
+            <h3>榆林长焰混煤</h3>
+            <p>挥发分适中，适合工业锅炉与供暖季掺配使用，支持分批提货与定期发运。</p>
+            <div class="card-foot">
+              <span>陕西 · 榆林</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ 收藏 <b>58</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card offer" data-cat="配煤" data-key="气化用煤 化工 指标">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="化工用煤指标核对与气化煤配比测算，999传煤化工用煤方案" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">配煤方案</span>
+            <h3>气化用煤指标稳定方案</h3>
+            <p>针对化工气化炉对灰熔点的要求，给出灰分与热值波动的控制区间与到厂抽检建议。</p>
+            <div class="card-foot">
+              <span>华东区域</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ 收藏 <b>63</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的货源，请更换关键词或切换类别后再试。</p>
+    </div>
+  </section>
+
+  <section id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">WORKFLOW</span>
+        <h2 id="flowTitle">煤炭从询价到到厂的四个协同阶段</h2>
+        <p>平台把每一笔交易拆成四个阶段，每个阶段都有明确的输入与输出，减少口头沟通带来的偏差。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>货源登记与核对</h3>
+          <p>煤矿或贸易商在 999传煤提交可装量与批次化验数据，平台自动比对历史记录，发现异常数值时提示复核。</p>
+        </div>
+        <div class="step reveal">
+          <h3>询价与配煤测算</h3>
+          <p>采购方输入到厂热值与硫分要求，系统给出可选货源组合与成本区间，缩短来回确认的次数。</p>
+        </div>
+        <div class="step reveal">
+          <h3>发运计划与在途跟踪</h3>
+          <p>确认运力后自动生成发运计划，装车、过磅、在途与到厂节点依次回传，异常等待会触发提醒。</p>
+        </div>
+        <div class="step reveal">
+          <h3>验收与单据归档</h3>
+          <p>到厂抽检结果与结算数量同时归档，形成可追溯的履约记录，为后续合作与账期管理提供依据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" class="alt" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">INSIGHT</span>
+        <h2 id="insightTitle">行业观察与平台动态</h2>
+        <p>围绕产区发运、冬储节奏、港口库存与运输成本，999传煤持续整理一线观察，供合作方参考。</p>
+      </div>
+      <div class="news">
+        <div class="news-list">
+          <article class="news-item reveal">
+            <div class="news-date"><b>18</b><span>12月</span></div>
+            <div>
+              <h3>冬储补库进入尾声，坑口发运节奏趋稳</h3>
+              <p>多地电厂库存回到合理区间，坑口排队时间较上月缩短，短途公路运价出现小幅回落，建议采购方按实际消耗节奏分批锁量。</p>
+            </div>
+          </article>
+          <article class="news-item reveal">
+            <div class="news-date"><b>09</b><span>12月</span></div>
+            <div>
+              <h3>洗选产能利用率提升，低灰煤种可选择性增加</h3>
+              <p>山西部分洗选厂完成设备检修后恢复满负荷运行，低灰低硫煤种的可供量较前期增加，对排放要求严格的用户可关注到厂抽检方案。</p>
+            </div>
+          </article>
+          <article class="news-item reveal">
+            <div class="news-date"><b>27</b><span>11月</span></div>
+            <div>
+              <h3>北方港口堆存周转加快，船期衔接更顺畅</h3>
+              <p>港口近期装卸效率提升，堆存天数有所下降，铁路到港与船运计划的匹配度提高，跨区域调运的时间可控性增强。</p>
+            </div>
+          </article>
+          <article class="news-item reveal">
+            <div class="news-date"><b>15</b><span>11月</span></div>
+            <div>
+              <h3>999传煤上线批次质量对比功能</h3>
+              <p>平台新增批次质量对比视图，可同时查看三批货源的热值、硫分与灰分曲线，方便在询价阶段快速筛除波动较大的选项。</p>
+            </div>
+          </article>
+        </div>
+        <aside class="side-card reveal" aria-label="平台快讯">
+          <h3>平台快讯</h3>
+          <p>想第一时间获取坑口调价与运力提醒，可加入 999传煤的产区协同群，每日早晚两次推送汇总信息。</p>
+          <ul class="side-list">
+            <li>坑口调价提醒：每日 08:30</li>
+            <li>运力余量播报：每日 17:00</li>
+            <li>质量抽检通报：按批次即时</li>
+          </ul>
+          <a class="btn btn-primary" href="#faq">查看联系方式</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">常见问题解答</h2>
+        <p>以下是合作方在对接 999传煤时最常提出的问题，点击标题即可展开查看答案。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">999传煤适合哪些类型的用户？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台主要服务于煤矿、洗选厂、煤炭贸易商、港口堆场以及电厂、水泥、化工等用煤企业。无论是一次性大批量采购还是长期分批提货，都可以在平台上进行货源登记、询价与发运跟踪。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">批次质量数据从哪里来？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>质量数据由供货方在装车前采样并提交化验结果，平台保留采样时间、化验机构与数值记录。采购方到厂后可自行抽检，如出现明显偏差，可依据批次编号快速追溯到具体环节。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">跨省运输的时效如何保障？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台会在发运计划确认后推送途经路况与限行提醒，并在装卸两端同步更新进度。遇到长时间等待时，系统会提示调整发车时间，减少车辆在矿点或港口的滞留。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">如何参与配煤方案测算？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>采购方只需提交到厂热值需求、硫分上限与月度用量，平台会结合可选货源的指标给出两至三种掺配比例及成本对比，并附上抽检频率建议，便于内部评估后决策。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>999传煤</h4>
+        <p>数字煤炭信息服务平台，围绕坑口报价、质量档案、配煤测算与运力协同，为煤炭流通各方提供可核对的作业依据。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#about">平台概览</a></li>
+          <li><a href="#services">核心服务</a></li>
+          <li><a href="#offers">坑口与报价</a></li>
+          <li><a href="#flow">协同流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务方向</h4>
+        <ul>
+          <li>坑口报价跟踪</li>
+          <li>批次质量档案</li>
+          <li>配煤方案建议</li>
+          <li>运力协同调度</li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>合作咨询：service@999chuanmei.example</li>
+          <li>产区对接：0351-0000-999</li>
+          <li>工作日 08:30 - 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 999传煤 · 数字煤炭信息服务平台</span>
+      <span>本站内容用于行业信息交流，交易决策请以实际合同与化验报告为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"999传煤",
+  "url":"https://www.999chuanmei.example/",
+  "description":"999传煤是数字煤炭信息服务平台，提供煤炭储运调度、坑口报价、贸易配煤方案与运力协同资讯。",
+  "email":"service@999chuanmei.example",
+  "telephone":"0351-0000-999",
+  "address":{"@type":"PostalAddress","addressCountry":"CN"},
+  "areaServed":"中国",
+  "knowsAbout":["煤炭储运","煤炭交易","配煤方案","坑口报价"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"999传煤",
+  "url":"https://www.999chuanmei.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.999chuanmei.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var siteNav=document.getElementById('siteNav');
+  navToggle.addEventListener('click',function(){
+    var open=siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'收起':'菜单';
+  });
+  siteNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(siteNav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  function setActive(){
+    var scrollY=window.scrollY+120;
+    var current=sections[0];
+    sections.forEach(function(sec){
+      if(sec.offsetTop<=scrollY){current=sec;}
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('is-active',current && a.getAttribute('href')==='#'+current.id);
+    });
+  }
+  window.addEventListener('scroll',setActive,{passive:true});
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+    setActive();
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 货源筛选与搜索 */
+  var filterBtns=Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var offers=Array.prototype.slice.call(document.querySelectorAll('.offer'));
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    offers.forEach(function(card){
+      var cat=card.dataset.cat||'';
+      var key=(card.dataset.key||'')+' '+card.textContent.toLowerCase();
+      var catOK=(activeFilter==='all'||cat===activeFilter);
+      var kwOK=(kw===''||key.indexOf(kw)>-1);
+      var show=catOK&&kwOK;
+      card.style.display=show?'':'none';
+      if(show){visible++;}
+    });
+    emptyTip.style.display=visible?'none':'block';
+    return visible;
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.classList.remove('is-active');});
+      btn.classList.add('is-active');
+      activeFilter=btn.dataset.filter;
+      var n=applyFilter();
+      toast('已筛选「'+btn.textContent+'」：'+n+' 条货源');
+    });
+  });
+  searchBtn.addEventListener('click',function(){
+    var n=applyFilter();
+    toast(n?('找到 '+n+' 条匹配货源'):'没有匹配的货源，请更换关键词');
+  });
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();searchBtn.click();}
+  });
+
+  /* 点赞 / 收藏状态切换 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var numEl=btn.querySelector('b');
+      var n=parseInt(numEl.textContent,10)||0;
+      var liked=btn.classList.toggle('is-liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      numEl.textContent=liked?n+1:n-1;
+      btn.innerHTML=(liked?'♥ 已收藏 ':'♡ 收藏 ')+'<b>'+numEl.textContent+'</b>';
+      toast(liked?'已加入收藏，后续调价将提醒您':'已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      a.style.maxHeight=open?(a.scrollHeight+'px'):'0px';
+    });
+  });
+
+  /* 滚动显现 */
+  var revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12});
+    revealEls.forEach(function(el){io.observe(el);});
+  }else{
+    revealEls.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
