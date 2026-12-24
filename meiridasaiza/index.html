@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛咋线观看_在线直播与回放_赛事观看指南</title>
+<meta name="description" content="每日大赛咋线观看指南：每日赛事在线直播时间、观看入口与赛后回放解析，覆盖热门赛区、赛程资讯与观赛技巧，助你不错过每场精彩对决。">
+<meta name="keywords" content="每日大赛咋线观看,每日大赛在线直播,每日大赛回放,赛事观看指南">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="canonical" href="https://example.com/daily-match-live">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"每日大赛咋线观看",
+  "url":"https://example.com/daily-match-live",
+  "description":"每日大赛咋线观看指南：每日赛事在线直播时间、观看入口与赛后回放解析，覆盖热门赛区、赛程资讯与观赛技巧。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"每日大赛咋线观看"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"每日大赛咋线观看？","acceptedAnswer":{"@type":"Answer","text":"在赛事页面的“今日直播”栏目中按开赛时间排序，点击对应场次即可进入在线直播；未开赛场次提供预约提醒。"}},
+    {"@type":"Question","name":"错过直播还能看吗？","acceptedAnswer":{"@type":"Answer","text":"大部分场次在结束后两小时内上线回放，回放保留不少于七天，支持倍速与关键回合定位。"}},
+    {"@type":"Question","name":"手机端观看需要注意什么？","acceptedAnswer":{"@type":"Answer","text":"建议在无线网络环境下选择标清或高清档位，避免流量消耗；横屏观看可获得完整记分牌与数据面板。"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1b2a5b;
+  --brand-2:#2f4bc7;
+  --accent:#f2a03d;
+  --accent-2:#e0654a;
+  --ink:#1a1f2c;
+  --ink-2:#3c4353;
+  --muted:#6a7185;
+  --line:#e2e6f0;
+  --bg:#f4f6fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(27,42,91,.08);
+  --shadow-hover:0 18px 42px rgba(27,42,91,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px;}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:.02em;color:var(--brand);
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+}
+.nav-list{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+.nav-list a{
+  display:block;padding:.5rem .85rem;border-radius:999px;font-size:.95rem;color:var(--ink-2);
+  transition:background .25s ease,color .25s ease;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eef2ff;color:var(--brand-2);outline:none;}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:var(--brand);align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:currentColor;position:relative;}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;transition:transform .25s ease;
+}
+.nav-toggle span::before{top:-6px;}
+.nav-toggle span::after{top:6px;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#16224a 0%,#1b2a5b 45%,#27408f 100%);
+  color:#fff;padding:clamp(3rem,8vw,6rem) 0 clamp(3rem,7vw,5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 40%;
+  width:70vw;height:70vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,160,61,.28),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative;z-index:1;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem .85rem;border-radius:999px;font-size:.82rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#dfe6ff;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.25;margin:1rem 0 .8rem;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.1rem);color:#cdd6f2;margin:0 0 1.6rem;max-width:44ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.8rem 1.5rem;border-radius:999px;border:0;font-weight:700;font-size:.95rem;
+  transition:transform .2s ease,box-shadow .25s ease,background .25s ease;white-space:nowrap;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:linear-gradient(120deg,var(--accent),#f7c26b);color:#3a2503;box-shadow:0 10px 24px rgba(242,160,61,.35);}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(242,160,61,.48);transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);margin-top:2.2rem;flex-wrap:wrap;}
+.hero-stats div{min-width:92px;}
+.hero-stats strong{display:block;font-size:clamp(1.3rem,2.6vw,1.75rem);color:#fff;line-height:1.2;}
+.hero-stats span{font-size:.85rem;color:#b8c3e6;}
+.hero-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:1.3rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .9rem;color:#fff;display:flex;align-items:center;gap:.5rem;}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#ff5c5c;box-shadow:0 0 0 4px rgba(255,92,92,.22);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.match-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+.match-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  background:rgba(255,255,255,.07);border-radius:12px;padding:.65rem .8rem;font-size:.9rem;
+}
+.match-list .time{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;}
+.match-list .name{color:#e8edff;}
+.match-list .tag{font-size:.72rem;padding:.15rem .55rem;border-radius:999px;background:rgba(242,160,61,.2);color:#ffd79a;border:1px solid rgba(242,160,61,.4);}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.5rem) 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.section-head h2{
+  font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.3;margin:0 0 .7rem;color:var(--brand);
+}
+.section-head p{margin:0;color:var(--muted);font-size:.98rem;}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.6rem;
+}
+
+/* filter / search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.6rem;
+}
+.search-box{position:relative;flex:1 1 260px;max-width:340px;}
+.search-box input{
+  width:100%;padding:.7rem 1rem .7rem 2.5rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.95rem;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(47,75,199,.12);}
+.search-box::before{
+  content:"⌕";position:absolute;left:.95rem;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1.1rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.88rem;color:var(--ink-2);transition:all .22s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(27,42,91,.22);}
+
+/* cards */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid rgba(226,230,240,.9);
+  display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe5f5;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.badge{
+  position:absolute;left:.8rem;top:.8rem;padding:.2rem .65rem;border-radius:999px;
+  font-size:.74rem;font-weight:700;background:rgba(255,255,255,.92);color:var(--brand);
+}
+.badge.live{background:var(--accent-2);color:#fff;}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{margin:0;font-size:1.05rem;line-height:1.45;color:var(--ink);}
+.card-body p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.7;}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted);}
+.actions{display:flex;gap:.4rem;}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .65rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.8rem;
+  transition:all .22s ease;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand-2);}
+.icon-btn.liked{background:#fff1f0;border-color:#f4a9a2;color:#c0392b;}
+.icon-btn.saved{background:#eef3ff;border-color:#a9bdf4;color:var(--brand-2);}
+.icon-btn:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;}
+.empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed var(--line);}
+
+/* schedule */
+.schedule-wrap{background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;}
+.table-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.92rem;}
+thead th{
+  text-align:left;padding:.9rem 1.1rem;background:#f0f3fb;color:var(--brand);
+  font-size:.85rem;letter-spacing:.04em;white-space:nowrap;
+}
+tbody td{padding:.9rem 1.1rem;border-top:1px solid var(--line);color:var(--ink-2);}
+tbody tr{transition:background .2s ease;}
+tbody tr:hover{background:#f7f9ff;}
+.state{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:700;}
+.state.on{color:#c0392b;}
+.state.soon{color:#b57a10;}
+.state.done{color:#5c6a86;}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step;}
+.step{
+  background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line);
+  box-shadow:var(--shadow);position:relative;transition:transform .25s ease;
+}
+.step:hover{transform:translateY(-4px);}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.4rem;font-weight:800;color:#c9d4f5;display:block;margin-bottom:.4rem;
+}
+.step h3{margin:0 0 .45rem;font-size:1rem;color:var(--brand);}
+.step p{margin:0;font-size:.88rem;color:var(--muted);line-height:1.7;}
+
+/* article */
+.article{
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.4rem;align-items:start;
+}
+.article-main{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+  padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow);
+}
+.article-main h3{font-size:1.1rem;color:var(--brand);margin:1.6rem 0 .5rem;}
+.article-main h3:first-child{margin-top:0;}
+.article-main p{margin:0 0 .9rem;color:var(--ink-2);font-size:.95rem;}
+.article-main ul{padding-left:1.2rem;color:var(--ink-2);font-size:.95rem;}
+.article-main li{margin-bottom:.4rem;}
+.aside{display:grid;gap:1.1rem;}
+.aside-card{
+  background:linear-gradient(150deg,#1b2a5b,#2f4bc7);color:#fff;border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);
+}
+.aside-card h3{margin:0 0 .6rem;font-size:1rem;}
+.aside-card p{margin:0 0 1rem;font-size:.88rem;color:#cdd6f2;}
+.aside-card .btn{background:#fff;color:var(--brand);}
+.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;}
+.mini-list li{display:flex;justify-content:space-between;gap:.6rem;font-size:.88rem;color:var(--ink-2);}
+.mini-list .num{color:var(--brand-2);font-weight:700;font-variant-numeric:tabular-nums;}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.faq-item.open{border-color:#b9c8f2;box-shadow:var(--shadow);}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:none;border:0;padding:1.05rem 1.2rem;text-align:left;
+  font-size:.98rem;font-weight:700;color:var(--ink);
+}
+.faq-q:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px;}
+.faq-q .plus{
+  flex:none;width:24px;height:24px;border-radius:50%;background:#eef2ff;color:var(--brand-2);
+  display:grid;place-items:center;font-size:.95rem;transition:transform .3s ease;
+}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.92rem;line-height:1.8;}
+
+/* footer */
+.site-footer{background:#131c3a;color:#b8c3e6;padding:clamp(2.4rem,5vw,3.4rem) 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;}
+.site-footer p{margin:0 0 .7rem;font-size:.88rem;line-height:1.8;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem;}
+.site-footer a:hover{color:var(--accent);}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#8d9bc2;
+}
+
+/* toast & floating */
+.toast{
+  position:fixed;left:50%;bottom:6vh;transform:translate(-50%,20px);
+  background:rgba(19,28,58,.95);color:#fff;padding:.75rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:200;
+  box-shadow:0 12px 30px rgba(19,28,58,.35);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:4vw;bottom:5vh;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(27,42,91,.35);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;z-index:90;font-size:1.05rem;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2);}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-card{order:-1;}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .article{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex;}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 16px 30px rgba(27,42,91,.1);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .nav.open{max-height:340px;}
+  .nav-list{flex-direction:column;padding:.8rem 1rem 1.2rem;gap:.2rem;}
+  .nav-list a{padding:.7rem .9rem;border-radius:10px;}
+  .card-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero{padding-top:2.2rem;}
+  .search-box{max-width:none;flex-basis:100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="每日大赛咋线观看 首页">
+      <span class="logo-mark" aria-hidden="true">赛</span>
+      每日大赛咋线观看
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#live">今日直播</a></li>
+        <li><a href="#schedule">赛程时刻</a></li>
+        <li><a href="#guide">观看步骤</a></li>
+        <li><a href="#insight">赛事解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">每日赛事 · 在线直播与回放</span>
+      <h1 id="heroTitle">每日大赛咋线观看，<em>一份清楚的观赛指南</em></h1>
+      <p class="lead">从开赛前的预约提醒，到开打时的在线直播，再到赛后的逐回放解析，把每日大赛咋线观看的每一步都讲明白，让每一场对决都不被错过。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#live">查看今日直播</a>
+        <a class="btn btn-ghost" href="#guide">了解观看步骤</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>24</strong><span>日均直播场次</span></div>
+        <div><strong>6</strong><span>热门赛区覆盖</span></div>
+        <div><strong>2h</strong><span>回放上线时效</span></div>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="即将开赛场次">
+      <h2><span class="live-dot" aria-hidden="true"></span>即将开赛 · 今日焦点</h2>
+      <ul class="match-list">
+        <li><span class="name">东部赛区 半决赛首场</span><span class="time">19:30</span></li>
+        <li><span class="name">青年组 循环赛第三轮</span><span class="time">20:15</span></li>
+        <li><span class="name">城市对决 焦点战</span><span class="time">21:00</span></li>
+        <li><span class="name">总决赛 预选加赛</span><span class="time">22:10</span><span class="tag">热门</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="live" aria-labelledby="liveTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Live Now</span>
+      <h2 id="liveTitle">今日直播场次一览</h2>
+      <p>按赛区与状态筛选今日赛事，直播中的场次可直接进入观看，未开赛的场次支持预约提醒。搜索框支持按队名或赛区即时过滤。</p>
+    </div>
+
+    <div class="toolbar reveal">
+      <div class="search-box">
+        <label class="vh" for="searchInput">搜索赛事</label>
+        <input id="searchInput" type="search" placeholder="搜索队名、赛区或场次…" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="按状态筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="live" aria-pressed="false">直播中</button>
+        <button class="chip" data-filter="soon" aria-pressed="false">未开赛</button>
+        <button class="chip" data-filter="replay" aria-pressed="false">有回放</button>
+      </div>
+    </div>
+
+    <div class="card-grid" id="cardGrid">
+      <article class="card reveal" data-state="live" data-keywords="东部赛区 半决赛 蓝鲸 烈焰">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=70" alt="东部赛区半决赛赛场上运动员冲刺的瞬间" loading="lazy" width="800" height="500">
+          <span class="badge live">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>东部赛区半决赛：蓝鲸对阵烈焰</h3>
+          <p>两队本季第三次交手，前两回合各取一胜，关键在第三节的节奏控制与替补轮换深度。</p>
+          <div class="card-meta">
+            <span>19:30 开赛 · 直播中</span>
+            <span class="actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="count">128</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-state="soon" data-keywords="青年组 循环赛 第三轮">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70" alt="青年组循环赛第三轮赛前热身画面" loading="lazy" width="800" height="500">
+          <span class="badge">未开赛</span>
+        </div>
+        <div class="card-body">
+          <h3>青年组循环赛第三轮</h3>
+          <p>六支队伍争夺两个晋级名额，本轮的直接对话将决定小组出线形势，赛前可预约开赛提醒。</p>
+          <div class="card-meta">
+            <span>20:15 开赛 · 预约提醒</span>
+            <span class="actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="count">74</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-state="soon" data-keywords="城市对决 焦点战">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=70" alt="城市对决焦点战赛前场馆灯光与看台" loading="lazy" width="800" height="500">
+          <span class="badge">未开赛</span>
+        </div>
+        <div class="card-body">
+          <h3>城市对决焦点战</h3>
+          <p>年度积分榜前三名的直接碰撞，主队近期主场胜率稳定，客队则以快攻转换见长。</p>
+          <div class="card-meta">
+            <span>21:00 开赛 · 预约提醒</span>
+            <span class="actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="count">203</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-state="replay" data-keywords="西部赛区 四分之一决赛 回放">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=800&q=70" alt="西部赛区四分之一决赛回放中的赛场记分牌" loading="lazy" width="800" height="500">
+          <span class="badge">有回放</span>
+        </div>
+        <div class="card-body">
+          <h3>西部赛区四分之一决赛</h3>
+          <p>昨日赛事回放已上线，支持关键回合定位与倍速播放，可快速回顾最后两分钟的攻防回合。</p>
+          <div class="card-meta">
+            <span>回放已上线 · 保留 7 天</span>
+            <span class="actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="count">156</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-state="replay" data-keywords="南部赛区 排位赛 回放">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="南部赛区排位赛赛后回放中的替补席画面" loading="lazy" width="800" height="500">
+          <span class="badge">有回放</span>
+        </div>
+        <div class="card-body">
+          <h3>南部赛区排位赛</h3>
+          <p>排位赛节奏紧凑，全场共出现五次比分反超，回放中附带逐回合数据标注。</p>
+          <div class="card-meta">
+            <span>回放已上线 · 保留 7 天</span>
+            <span class="actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="count">92</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-state="live" data-keywords="总决赛 预选加赛 热门">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=70" alt="总决赛预选加赛现场直播画面" loading="lazy" width="800" height="500">
+          <span class="badge live">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>总决赛预选加赛</h3>
+          <p>加赛采用单回合决胜制，双方体能分配与临场调整成为胜负手，直播同步提供实时数据。</p>
+          <div class="card-meta">
+            <span>22:10 开赛 · 直播中</span>
+            <span class="actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="count">241</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" aria-labelledby="scheduleTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Schedule</span>
+      <h2 id="scheduleTitle">每周固定赛程时刻</h2>
+      <p>每日大赛咋线观看的关键是先看清时刻表。以下为常规排期，遇到加赛或调整会提前在首屏提示。</p>
+    </div>
+    <div class="schedule-wrap reveal">
+      <div class="table-scroll">
+        <table>
+          <caption class="vh">每日大赛每周固定赛程与观看状态</caption>
+          <thead>
+            <tr>
+              <th scope="col">星期</th>
+              <th scope="col">主要赛段</th>
+              <th scope="col">开赛时间</th>
+              <th scope="col">观看方式</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>周一</td>
+              <td>资格预选赛</td>
+              <td>19:30</td>
+              <td>在线直播 + 次日回放</td>
+              <td><span class="state soon">未开赛</span></td>
+            </tr>
+            <tr>
+              <td>周二</td>
+              <td>赛区循环赛</td>
+              <td>20:00</td>
+              <td>在线直播 + 实时数据</td>
+              <td><span class="state soon">未开赛</span></td>
+            </tr>
+            <tr>
+              <td>周三</td>
+              <td>城市对决</td>
+              <td>21:00</td>
+              <td>在线直播 + 解说频道</td>
+              <td><span class="state soon">未开赛</span></td>
+            </tr>
+            <tr>
+              <td>周四</td>
+              <td>淘汰赛第一轮</td>
+              <td>20:30</td>
+              <td>在线直播 + 多机位</td>
+              <td><span class="state soon">未开赛</span></td>
+            </tr>
+            <tr>
+              <td>周五</td>
+              <td>半决赛预热场</td>
+              <td>21:15</td>
+              <td>在线直播 + 战术视角</td>
+              <td><span class="state soon">未开赛</span></td>
+            </tr>
+            <tr>
+              <td>周六</td>
+              <td>半决赛</td>
+              <td>19:00</td>
+              <td>在线直播 + 回放</td>
+              <td><span class="state on">直播中</span></td>
+            </tr>
+            <tr>
+              <td>周日</td>
+              <td>决赛日</td>
+              <td>20:00</td>
+              <td>在线直播 + 全场回放</td>
+              <td><span class="state soon">未开赛</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide" aria-labelledby="guideTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">How To Watch</span>
+      <h2 id="guideTitle">每日大赛咋线观看的四步流程</h2>
+      <p>从找场次到进直播间，再到赛后复盘，四步就能完成一次顺畅的观赛体验。</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>定位场次</h3>
+        <p>在今日直播列表里按赛区或队名筛选，确认开赛时间与对阵双方，避免进错房间。</p>
+      </div>
+      <div class="step reveal">
+        <h3>预约提醒</h3>
+        <p>未开赛的场次点击预约，开赛前十分钟会自动提醒，临时加赛也会同步推送。</p>
+      </div>
+      <div class="step reveal">
+        <h3>进入直播</h3>
+        <p>开赛后点击场次卡片进入直播页，可按网络情况选择标清、高清档位，支持横屏观看。</p>
+      </div>
+      <div class="step reveal">
+        <h3>回放复盘</h3>
+        <p>赛后两小时内回放上线，使用关键回合定位快速跳转到决定胜负的那几分钟。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="insight" aria-labelledby="insightTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Insight</span>
+      <h2 id="insightTitle">赛事解析与观看笔记</h2>
+      <p>除了看直播，看懂比赛同样重要。以下是本季每日大赛咋线观看过程中值得留意的几个观察点。</p>
+    </div>
+    <div class="article">
+      <div class="article-main reveal">
+        <h3>为什么观赛前要先看轮换深度</h3>
+        <p>本季赛程密度明显提高，多数队伍在一周内要完成三到四场对决。轮换深度大的队伍在第三节之后的体能优势会被放大，这也是近期多场比分反超集中出现在末节的主要原因。观看直播时不妨留意替补登场的时段，往往比明星选手的单次得分更能解释比赛走向。</p>
+        <h3>直播数据面板怎么看</h3>
+        <p>直播页面的实时数据面板通常包含回合数、有效命中率与失误率三项核心指标。回合数偏高说明双方选择了更快的攻防节奏；有效命中率的波动往往比总得分更早反映状态变化。把这些数字和画面结合起来看，比单纯关注比分更容易判断接下来二十分钟的趋势。</p>
+        <h3>回放与直播的差异</h3>
+        <p>直播适合感受现场节奏与临场情绪，回放则更适合复盘战术执行。多数回放保留了完整的时间轴与关键回合标记，能够反复查看同一次攻防，这是直播难以替代的价值。对于想在观赛之外提升理解的观众，建议先看回放再做笔记，最后回到直播验证判断。</p>
+        <h3>赛区差异与地域风格</h3>
+        <p>东部赛区偏好阵地进攻与控制节奏，西部赛区更强调转换速度，城市对决则常常演变成身体对抗强度更高的比赛。了解这些风格差异，有助于在观看前就建立预期，也能解释为什么同一支队伍在不同赛区的表现会出现明显起伏。</p>
+        <ul>
+          <li>预约提醒提前十分钟，避免错过开场节奏。</li>
+          <li>无线网络下优先选择高清档位，移动网络建议标清。</li>
+          <li>回放保留不少于七天，重要场次可收藏以便二次观看。</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <div class="aside-card reveal">
+          <h3>观赛提醒</h3>
+          <p>把想看的场次加入收藏，开赛前会集中显示在首屏的预约列表中，减少来回翻找的时间。</p>
+          <a class="btn btn-primary" href="#live">回到直播列表</a>
+        </div>
+        <div class="aside-card reveal" style="background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);">
+          <h3 style="color:var(--brand);">本季人气场次</h3>
+          <ul class="mini-list">
+            <li><span>总决赛预选加赛</span><span class="num">241</span></li>
+            <li><span>城市对决焦点战</span><span class="num">203</span></li>
+            <li><span>西部赛区四分之一决赛</span><span class="num">156</span></li>
+            <li><span>东部赛区半决赛</span><span class="num">128</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2 id="faqTitle">关于每日大赛咋线观看的常见问题</h2>
+      <p>整理了观众最常问的几个问题，点击任意一项即可展开查看说明。</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">每日大赛咋线观看？<span class="plus" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>在“今日直播”栏目中按开赛时间排序，点击对应场次即可进入在线直播；尚未开赛的场次会显示预约按钮，预约后开赛前十分钟自动提醒。支持按赛区、队名与状态筛选，搜索框可直接输入队名快速定位。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">错过直播还能看吗？<span class="plus" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>绝大多数场次在结束后两小时内上线回放，回放保留不少于七天，支持倍速播放与关键回合定位。若遇到临场调整或加赛，回放上线时间会相应顺延，并在场次卡片上标注。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">手机端观看需要注意什么？<span class="plus" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>建议在无线网络环境下选择标清或高清档位，避免流量消耗；横屏观看可获得完整的记分牌与数据面板。若画面出现卡顿，可先降低清晰度再恢复，通常能快速改善。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">直播时间会临时调整吗？<span class="plus" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>常规排期见“每周固定赛程时刻”，遇到加赛、天气或场地原因导致的调整，会提前在首屏焦点区标注，并通过预约提醒同步通知已预约的观众。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">如何不错过自己关注的队伍？<span class="plus" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>在直播列表中找到对应场次点击收藏，被收藏的场次会集中显示在预约列表中。这样即使每日场次较多，也能在开赛前快速找到需要观看的那一场。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>每日大赛咋线观看</h4>
+        <p>专注每日大赛咋线观看的观赛指南，覆盖直播入口、固定赛程、回放解析与观看技巧，帮助观众以更少的时间找到想看的每一场对决。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#live">今日直播</a></li>
+          <li><a href="#schedule">赛程时刻</a></li>
+          <li><a href="#guide">观看步骤</a></li>
+          <li><a href="#insight">赛事解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门赛区</h4>
+        <ul>
+          <li>东部赛区循环赛</li>
+          <li>西部赛区淘汰赛</li>
+          <li>城市对决系列</li>
+          <li>总决赛预选赛</li>
+        </ul>
+      </div>
+      <div>
+        <h4>观赛提示</h4>
+        <ul>
+          <li>预约提醒提前十分钟</li>
+          <li>回放保留不少于七天</li>
+          <li>无线网络优先高清</li>
+          <li>横屏获得完整面板</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 每日大赛咋线观看 · 赛事观看指南</span>
+      <span>更新日期：2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 状态筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var grid = document.getElementById('cardGrid');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var stateOk = currentFilter === 'all' || card.dataset.state === currentFilter;
+      var text = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var visible = stateOk && qOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    var empty = document.getElementById('emptyTip');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.id = 'emptyTip';
+        empty.className = 'empty';
+        empty.textContent = '没有找到匹配的场次，试试更换关键词或切换筛选状态。';
+        grid.appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 160);
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      var n = parseInt(countEl.textContent, 10);
+      countEl.textContent = liked ? n + 1 : n - 1;
+      btn.firstChild.textContent = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，开赛前会提醒你' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = '0px';
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        }
+      });
+      item.classList.toggle('open', open);
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
